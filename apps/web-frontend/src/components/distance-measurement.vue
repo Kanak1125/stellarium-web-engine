@@ -74,9 +74,11 @@ export default {
     this.$stel.on('click', this.onSkyClick)
     this.canvas = document.getElementById('stel-canvas')
     this.canvas.addEventListener('mousemove', this.onMouseMove)
+    this.refreshProjection()
   },
   beforeDestroy: function () {
     if (this.canvas) this.canvas.removeEventListener('mousemove', this.onMouseMove)
+    if (this.animationFrame) window.cancelAnimationFrame(this.animationFrame)
   },
   methods: {
     setActive: function (value) {
@@ -121,6 +123,10 @@ export default {
       const rect = this.canvas.getBoundingClientRect()
       this.cursor = [event.clientX - rect.left, event.clientY - rect.top]
       this.updatePoints()
+    },
+    refreshProjection: function () {
+      if (this.firstObject && (this.active || this.secondObject)) this.updatePoints()
+      this.animationFrame = window.requestAnimationFrame(this.refreshProjection)
     },
     updatePoints: function () {
       if (this.firstObject) this.startPoint = this.project(this.firstObject)
