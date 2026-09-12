@@ -344,6 +344,20 @@ Module['convertFrame'] = function(obs, origin, dest, v) {
   return ret;
 }
 
+/* Project a position from an engine frame to CSS/window coordinates. */
+Module['projectToScreen'] = function(frame, v) {
+  var project = Module.cwrap('core_project', 'number',
+                             ['number', 'number', 'number', 'number',
+                              'number', 'number']);
+  var out = Module._malloc(2 * 8);
+  var w = v[3] || 0.0;
+  var ok = project(frame, v[0], v[1], v[2], w, out);
+  var ret = ok ? [Module._getValue(out, 'double'),
+                  Module._getValue(out + 8, 'double')] : null;
+  Module._free(out);
+  return ret;
+}
+
 /*
  * Function: lookAt
  * Move view direction to the given position.

@@ -28,6 +28,7 @@ const createStore = () => {
     state: {
       stel: null,
       initComplete: false,
+      distanceMeasurement: false,
 
       showNavigationDrawer: false,
       showDataCreditsDialog: false,

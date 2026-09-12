@@ -14,6 +14,9 @@
       <span class="tbtitle hidden-sm-and-down">Stellarium<sup>Web</sup></span>
       <v-spacer></v-spacer>
       <target-search></target-search>
+      <v-btn icon :color="$store.state.distanceMeasurement ? 'amber' : undefined" title="Measure distance" @click="toggleDistanceMeasurement">
+        <v-icon>mdi-ruler</v-icon>
+      </v-btn>
       <v-spacer></v-spacer>
       <div v-if="$store.state.showFPS" class="subheader grey--text hidden-sm-and-down pr-2" style="user-select: none;">FPS {{ $store.state.stel ? $store.state.stel.fps.toFixed(1) : '?' }}</div>
       <div class="subheader grey--text hidden-sm-and-down" style="user-select: none;">FOV {{ fov }}</div>
@@ -41,6 +44,10 @@ export default {
   methods: {
     toggleNavigationDrawer: function () {
       this.$store.commit('toggleBool', 'showNavigationDrawer')
+    },
+    toggleDistanceMeasurement: function () {
+      this.$store.commit('toggleBool', 'distanceMeasurement')
+      this.$root.$emit('set-distance-measurement', this.$store.state.distanceMeasurement)
     }
   },
   components: { TargetSearch }

@@ -18,6 +18,7 @@
     <component :is="item" :key="i + pluginsGuiComponents.length"></component>
   </template>
   <selected-object-info style="position: absolute; top: 48px; left: 0px; width: 380px; max-width: calc(100vw - 12px); margin: 6px" class="get-click"></selected-object-info>
+  <distance-measurement ref="distanceMeasurement"></distance-measurement>
   <progress-bars style="position: absolute; bottom: 54px; right: 12px;"></progress-bars>
   <bottom-bar style="position:absolute; width: 100%; justify-content: center; bottom: 0; display:flex; margin-bottom: 0px" class="get-click"></bottom-bar>
 </div>
@@ -28,6 +29,7 @@
 import Toolbar from '@/components/toolbar.vue'
 import BottomBar from '@/components/bottom-bar.vue'
 import SelectedObjectInfo from '@/components/selected-object-info.vue'
+import DistanceMeasurement from '@/components/distance-measurement.vue'
 import ProgressBars from '@/components/progress-bars'
 
 import DataCreditsDialog from '@/components/data-credits-dialog.vue'
@@ -37,6 +39,9 @@ import LocationDialog from '@/components/location-dialog.vue'
 import ObservingPanel from '@/components/observing-panel.vue'
 
 export default {
+  mounted: function () {
+    this.$root.$on('set-distance-measurement', value => this.$refs.distanceMeasurement.setActive(value))
+  },
   data: function () {
     return {
     }
@@ -70,7 +75,7 @@ export default {
       return res
     }
   },
-  components: { Toolbar, BottomBar, DataCreditsDialog, ViewSettingsDialog, PlanetsVisibility, SelectedObjectInfo, LocationDialog, ProgressBars, ObservingPanel }
+  components: { Toolbar, BottomBar, DataCreditsDialog, ViewSettingsDialog, PlanetsVisibility, SelectedObjectInfo, DistanceMeasurement, LocationDialog, ProgressBars, ObservingPanel }
 }
 </script>
 

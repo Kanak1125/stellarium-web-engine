@@ -132,6 +132,20 @@ void core_get_proj(projection_t *proj)
     mat4_mul(mat, proj->mat, proj->mat);
 }
 
+EMSCRIPTEN_KEEPALIVE
+int core_project(int frame, double x, double y, double z, double w,
+                 double *out)
+{
+    projection_t proj;
+    double input[4] = {x, y, z, w};
+    double view[3];
+
+    core_get_proj(&proj);
+    convert_frame(core->observer, frame, FRAME_VIEW, w == 0.0,
+                  input, view);
+    return project_to_win_xy(&proj, view, out) ? 1 : 0;
+}
+
 obj_t *core_get_obj_at(double x, double y, double max_dist)
 {
     double pos[2] = {x, y};

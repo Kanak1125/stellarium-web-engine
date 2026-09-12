@@ -238,6 +238,10 @@ void core_on_pinch(int state, double x, double y, double scale,
  */
 void core_get_proj(projection_t *proj);
 
+/* Project a position in an engine frame to window coordinates. */
+int core_project(int frame, double x, double y, double z, double w,
+                 double *out);
+
 /*
  * Function: core_get_obj_at
  * Get the object at a given screen position.
